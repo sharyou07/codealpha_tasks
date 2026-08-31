@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link not found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="airmail-stripe" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="intro">
+      <h1>This link doesn't exist</h1>
+      <p class="subhead">
+        <span class="original-url">/{{ short_code }}</span> isn't a code we recognize.
+        It may have been mistyped, or never created.
+      </p>
+    </header>
+    <a class="back-link" href="{{ url_for('index') }}">Shorten a new link</a>
+  </main>
+</body>
+</html>

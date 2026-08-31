@@ -1,0 +1,244 @@
+:root {
+  --bg: #FBFBF8;
+  --ink: #1B2438;
+  --muted: #5B6472;
+  --hairline: #DEDAD0;
+  --stripe-red: #C1443C;
+  --stripe-blue: #2C4870;
+  --error: #B3261E;
+  --focus: #2C4870;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature element: a thin airmail-style diagonal stripe along the top edge.
+   This is the one bold accessory; everything else stays quiet. */
+.airmail-stripe {
+  height: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stripe-red) 0 18px,
+    var(--bg) 18px 26px,
+    var(--stripe-blue) 26px 44px,
+    var(--bg) 44px 52px
+  );
+}
+
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.intro h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2.5rem;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.subhead {
+  color: var(--muted);
+  margin: 0 0 40px;
+  max-width: 46ch;
+  font-size: 0.95rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.field-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+#url-input {
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 2px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+#url-input::placeholder {
+  color: #A7ADB8;
+}
+
+#url-input:focus-visible {
+  border-bottom: 2px solid var(--focus);
+  padding-bottom: 7px;
+}
+
+#shorten-btn {
+  align-self: flex-start;
+  margin-top: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#shorten-btn:hover {
+  background: var(--stripe-blue);
+  border-color: var(--stripe-blue);
+}
+
+#shorten-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#shorten-btn:focus-visible,
+#copy-btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin: 16px 0 0;
+}
+
+.result {
+  margin-top: 32px;
+  animation: reveal 0.25s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tag {
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--stripe-blue);
+  padding: 18px 20px;
+  background: #FFFFFF;
+}
+
+.tag-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.tag-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.short-url {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  word-break: break-all;
+  border-bottom: 1px solid var(--stripe-red);
+}
+
+.short-url:hover {
+  color: var(--stripe-blue);
+  border-bottom-color: var(--stripe-blue);
+}
+
+#copy-btn {
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#copy-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.tag-sub {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.original-url {
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--stripe-red);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--stripe-blue);
+  border-bottom-color: var(--stripe-blue);
+}
+
+@media (max-width: 480px) {
+  .intro h1 {
+    font-size: 2rem;
+  }
+  .page {
+    padding-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result {
+    animation: none;
+  }
+}

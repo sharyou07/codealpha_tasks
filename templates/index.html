@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorten — a small link tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="airmail-stripe" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="intro">
+      <h1>Shorten a link</h1>
+      <p class="subhead">Paste a long URL, get back something short enough to say out loud.</p>
+    </header>
+
+    <form id="shorten-form" class="form" novalidate>
+      <label for="url-input" class="field-label">Long URL</label>
+      <input
+        id="url-input"
+        name="url"
+        type="text"
+        inputmode="url"
+        placeholder="https://example.com/a/very/long/path?with=query"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="submit" id="shorten-btn">Shorten</button>
+    </form>
+
+    <p id="error-message" class="error-message" hidden></p>
+
+    <section id="result" class="result" hidden>
+      <div class="tag">
+        <span class="tag-label">Short link</span>
+        <div class="tag-row">
+          <a id="result-short-url" class="short-url" href="#" target="_blank" rel="noopener"></a>
+          <button id="copy-btn" type="button">Copy</button>
+        </div>
+        <p class="tag-sub">
+          <span id="result-status"></span>
+          points to <span id="result-original-url" class="original-url"></span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
