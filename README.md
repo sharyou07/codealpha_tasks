@@ -1,171 +1,132 @@
-# URL Shortener
+# CodeAlpha Tasks Repository
 
-A small Flask + Supabase URL shortener. Paste a long URL, get back a short
-one, visiting the short link redirects you and counts the click.
+Welcome to the **CodeAlpha Tasks** repository. This repository contains the completed tasks for the CodeAlpha Internship, organized into dedicated task folders.
+
+---
+
+## 📁 Repository Structure
 
 ```
-Backend:  Flask (Python)
-Database: Supabase (Postgres), via supabase-py
-Frontend: plain HTML / CSS / JS, served by Flask
+codealpha_tasks/
+├── task 1/                     # Task 1: URL Shortener
+│   ├── static/
+│   │   ├── style.css           # Modern, custom responsive styling
+│   │   └── script.js           # Interactive UI logic & API handling
+│   ├── templates/
+│   │   ├── index.html          # Main web application interface
+│   │   └── 404.html            # Custom not-found redirect template
+│   ├── app.py                  # Flask backend & Supabase Postgres API
+│   ├── schema.sql              # Database schema for Supabase
+│   ├── requirements.txt        # Python package dependencies
+│   ├── .env.example            # Environment configuration template
+│   └── README.md               # Task 1 detailed documentation & setup guide
+│
+├── task 2/                     # Task 2: Full-Stack Event Registration & Management System
+│   ├── backend/                # Node.js + Express + TypeScript + MongoDB REST API
+│   │   ├── src/
+│   │   │   ├── config/         # Database and environment configurations
+│   │   │   ├── controllers/    # Auth, Events, Registrations, Organizer, Admin
+│   │   │   ├── middleware/     # JWT Auth, RBAC, Validation & Error Handling
+│   │   │   ├── models/         # Mongoose schemas (User, Event, Registration)
+│   │   │   ├── routes/         # Modular REST API endpoints
+│   │   │   ├── scripts/        # Database seed and automated verification scripts
+│   │   │   ├── utils/          # API response wrappers & JWT utilities
+│   │   │   ├── app.ts          # Express application setup
+│   │   │   └── server.ts       # Server entry point
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   ├── frontend/               # React 18 + TypeScript + Vite + Custom CSS
+│   │   ├── src/
+│   │   │   ├── components/     # Reusable UI & role-protected components
+│   │   │   ├── context/        # Auth & Toast state providers
+│   │   │   ├── hooks/          # Custom react hooks
+│   │   │   ├── pages/          # Full multi-role responsive pages
+│   │   │   ├── services/       # Axios API client services
+│   │   │   ├── styles/         # Glassmorphism & responsive CSS design system
+│   │   │   └── types/          # TypeScript interface definitions
+│   │   ├── package.json
+│   │   └── vite.config.ts
+│   └── README.md               # Task 2 detailed documentation & API reference
+│
+├── .gitignore                  # Global repository gitignore rules
+└── README.md                   # Main repository overview (this file)
 ```
 
-## 1. Create a Supabase project
+---
 
-1. Go to [supabase.com](https://supabase.com), sign in, and click **New project**.
-2. Pick an organization, name, database password, and region, then wait for
-   the project to finish provisioning (a minute or two).
-3. Once it's ready, go to **Project Settings -> API**. You'll need two
-   values from this page in step 3 below:
-   - **Project URL** → `SUPABASE_URL`
-   - **service_role** secret key → `SUPABASE_KEY` (see the RLS note below
-     for why this app uses the service_role key rather than the anon key)
+## 🚀 Tasks Overview
 
-## 2. Create the `urls` table
+### 🔗 [Task 1: URL Shortener](./task%201/README.md)
+A high-performance Flask + Supabase (PostgreSQL) URL shortener application. Users can submit long URLs to generate compact, shareable short codes with real-time click tracking, duplicate prevention, and clean aesthetic UI.
 
-1. In the Supabase dashboard, open **SQL Editor -> New query**.
-2. Paste in the contents of [`schema.sql`](./schema.sql) from this project
-   and click **Run**. It creates the table:
+- **Tech Stack**: Python (Flask), Supabase (PostgreSQL / `supabase-py`), Vanilla HTML5/CSS3/JavaScript
+- **Key Features**:
+  - URL hashing / 6-character random alphanumeric code generation with collision retry
+  - Duplicate detection to return existing short links without bloating database
+  - Real-time click count tracking on redirects
+  - Custom 404 page for non-existent short links
+  - Fast single-click clipboard copying with visual feedback
+- **Guide**: See [task 1/README.md](./task%201/README.md) for database setup and running instructions.
 
-   | column        | type                     | notes                        |
-   |---------------|--------------------------|-------------------------------|
-   | id            | bigint, identity         | primary key                   |
-   | short_code    | text, unique, not null   | unique index                  |
-   | original_url  | text, not null           |                                |
-   | created_at    | timestamptz              | defaults to `now()`           |
-   | click_count   | integer                  | defaults to `0`                |
+---
 
-   and disables Row Level Security on it (see below).
+### 🎟️ [Task 2: Full-Stack Event Registration & Management System](./task%202/README.md)
+An enterprise-grade, full-stack event registration and management platform featuring comprehensive Role-Based Access Control (RBAC), multi-ticket tier registrations, dynamic search & filtering, live organizer analytics, attendee check-in / status management, and admin oversight.
 
-### Row Level Security — the trade-off
+- **Tech Stack**:
+  - **Backend**: Node.js, Express, TypeScript, MongoDB (Mongoose), JWT Authentication, Bcrypt
+  - **Frontend**: React 18, TypeScript, Vite, React Router v6, Lucide Icons, Custom Design System
+- **Key Features**:
+  - 3-tier Role-Based Access Control (`attendee`, `organizer`, `admin`)
+  - Event discovery with live category filtering, date filters, price filtering, and debounce search
+  - Multi-tier ticket booking with real-time capacity constraints and ticket validation
+  - Interactive Organizer Dashboard with revenue metrics, attendee management, and CSV export
+  - Admin Dashboard for platform-wide user and event moderation
+  - Toast notification system, responsive modal dialogs, and mobile-ready interface
+- **Guide**: See [task 2/README.md](./task%202/README.md) for backend and frontend setup instructions.
 
-Supabase enables Row Level Security (RLS) by default, which blocks all
-access to a table until you write policies allowing it. This app talks to
-Supabase **only from the Flask backend**, never from the browser, so there
-are two reasonable setups:
+---
 
-- **Recommended (what `schema.sql` assumes): use the `service_role` key.**
-  This key bypasses RLS entirely, so it doesn't actually matter whether RLS
-  is enabled or disabled on `urls` — the backend can read/write regardless.
-  The important thing is that the `service_role` key must **never** be sent
-  to the browser or committed to source control; it lives only in your
-  server's `.env` file. This is the setup `.env.example` and `app.py`
-  expect.
-- **Alternative: use the `anon` key.** The `anon` key *is* subject to RLS,
-  so with RLS enabled and no policies, every request would be rejected.
-  `schema.sql` disables RLS on `urls` so this works too — but note that the
-  `anon` key is the same key used in public, browser-facing Supabase apps,
-  so if it were ever exposed client-side, disabling RLS would mean *anyone*
-  could read/write the table directly, bypassing this Flask app entirely.
+## 🛠️ Quick Start
 
-Either way, keep whichever key you use out of version control (`.env` is
-already covered by the `.gitignore` you should add — see below).
-
-## 3. Set environment variables
-
+### Running Task 1 (URL Shortener)
 ```bash
-cp .env.example .env
-```
-
-Then edit `.env` and fill in the two values from step 1:
-
-```
-SUPABASE_URL=https://your-project-ref.supabase.co
-SUPABASE_KEY=your-service-role-key
-```
-
-`app.py` loads these via `python-dotenv`, so `.env` must sit next to
-`app.py`. Add `.env` to a `.gitignore` if you put this project under
-version control — it holds a secret key.
-
-## 4. Install dependencies
-
-Python 3.9+ recommended.
-
-```bash
+cd "task 1"
 python -m venv venv
-source venv/bin/activate    # Windows: venv\Scripts\activate
+# Windows:
+venv\Scripts\activate
+# macOS/Linux:
+# source venv/bin/activate
+
 pip install -r requirements.txt
-```
-
-## 5. Run the app
-
-```bash
+cp .env.example .env   # Configure your SUPABASE_URL and SUPABASE_KEY
 python app.py
 ```
+Open [http://localhost:5000](http://localhost:5000) in your browser.
 
-Visit **http://localhost:5000** — paste a URL, click **Shorten**, and copy
-the result. Visiting a short link (e.g. `http://localhost:5000/aB3xQ9`)
-redirects to the original URL and increments its `click_count`.
+---
 
-## API
+### Running Task 2 (Event Management System)
 
-### `POST /api/shorten`
-
+#### Backend:
 ```bash
-curl -X POST http://localhost:5000/api/shorten \
-  -H "Content-Type: application/json" \
-  -d '{"url": "https://example.com/some/very/long/path"}'
+cd "task 2/backend"
+npm install
+cp .env.example .env   # Configure PORT, MONGO_URI, and JWT_SECRET
+npm run seed           # Seed demo events and user accounts
+npm run dev
 ```
 
-```json
-{
-  "short_code": "aB3xQ9",
-  "short_url": "http://localhost:5000/aB3xQ9",
-  "original_url": "https://example.com/some/very/long/path",
-  "reused": false
-}
+#### Frontend:
+```bash
+cd "task 2/frontend"
+npm install
+npm run dev
 ```
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-`400` if `url` is missing, empty, or not a well-formed `http(s)` URL.
-`500` if Supabase can't be reached or a query fails.
+---
 
-### `GET /<short_code>`
-
-`302` redirect to the original URL and increments `click_count` if found;
-otherwise a `404` page.
-
-## Design decisions / edge cases
-
-- **Empty input** — rejected with a 400 before any DB call, both server-side
-  (`/api/shorten`) and client-side (the form won't submit an empty field).
-- **Malformed URLs** — validated with `urllib.parse`: the scheme must be
-  `http` or `https` and a network location (domain) must be present. Things
-  like `not a url`, `ftp://example.com`, or `http://` alone are rejected
-  with a clear error message.
-- **Short code collisions** — codes are 6 random alphanumeric characters
-  from Python's `secrets` module (62^6 ≈ 56 billion possibilities), but on
-  the rare unique-constraint violation, the backend regenerates and retries
-  the insert (up to 8 attempts) rather than failing the request.
-- **Duplicate submissions of the same long URL** — the backend looks up
-  `original_url` before inserting. If it's already been shortened, the
-  **existing** short code is returned (with `"reused": true` in the
-  response) instead of minting a new one. This keeps one stable short link
-  per long URL and avoids bloating the table with redundant rows. The
-  trade-off: if you specifically want a fresh, separate short code per
-  submission (e.g. for tracking distinct campaigns), you'd need to change
-  this lookup-first behavior to always insert.
-- **Supabase connection/query errors** — every Supabase call is wrapped in
-  a `try/except`; failures surface as a `500` with a readable message
-  instead of a stack trace, both when creating a link and when resolving
-  one.
-- **Click-count updates failing** — if the `click_count` update errors out
-  for some reason, the redirect still happens; a user shouldn't hit a dead
-  end just because a counter increment failed.
-- **Unknown short codes** — resolved with a friendly `404` page rather than
-  a raw redirect error or a Flask traceback.
-
-## Project structure
-
-```
-app.py               Flask app: routes, Supabase client, short code logic
-templates/
-  index.html          Main page (form + result)
-  404.html            Shown for unknown short codes
-static/
-  style.css
-  script.js
-requirements.txt
-.env.example
-schema.sql            Run this in the Supabase SQL editor
-README.md
-```
+## 👤 Author
+- **GitHub**: [@sharyou07](https://github.com/sharyou07)
+- **Repository**: [https://github.com/sharyou07/codealpha_tasks.git](https://github.com/sharyou07/codealpha_tasks.git)
